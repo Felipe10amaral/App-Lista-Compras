@@ -1,11 +1,14 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View, Image } from 'react-native';
+import {styles} from './styles'
 
-export default function App() {
+export function Home() {
   return (
-    <View style={{ flex:1, alignItems: 'center', justifyContent:'center'}}>
-      <Text>Tufão</Text>
-      <StatusBar style="auto" />
+    <View style={styles.Container}>
+      <Image 
+        style={styles.logo}
+        source={require('../../assets/logo.png')} 
+    />
     </View>
   );
 }
