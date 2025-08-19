@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
         borderRadius: 8,
         alignItems: 'center',
         justifyContent: 'center',
-        marginBottom: 5
+        marginBottom: 5,
 
     },
     title: {
