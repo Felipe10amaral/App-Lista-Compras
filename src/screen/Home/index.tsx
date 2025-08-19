@@ -2,6 +2,8 @@ import { View, Image } from 'react-native';
 import {styles} from './styles'
 import { Button } from '../../Components/Button';
 import { Input } from '../../Components/Input';
+import { Filter } from '../../Components/Filter';
+import { FilterStatus } from '../../types/filter.status';
 
 export function Home() {
   return (
@@ -18,7 +20,9 @@ export function Home() {
         <Button title='Adicionar' />
       </View>
       <View style={styles.content}>
-      </View>    
+        <Filter status={FilterStatus.DONE} isActive={true} />
+        <Filter status={FilterStatus.PENDING} isActive={false} />
+      </View>  
     </View>
   );
 }
