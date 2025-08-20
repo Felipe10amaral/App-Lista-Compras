@@ -5,6 +5,7 @@ import { Input } from '../../Components/Input';
 import { Filter } from '../../Components/Filter';
 import { FilterStatus } from '../../types/filter.status';
 import { Item } from '../../Components/Item';
+import { useState } from 'react';
 
 const FILTER_STATUS: FilterStatus[] = [FilterStatus.DONE, FilterStatus.PENDING]
 
@@ -27,6 +28,9 @@ const ITEMS = [
 ]
 
 export function Home() {
+  const [filter, setFilter] = useState(FilterStatus.PENDING)
+  const [ description, setDescription] = useState('')
+
   return (
     <View style={styles.Container}>
         <Image 
@@ -37,6 +41,7 @@ export function Home() {
       <View style={styles.form}>
         <Input 
           placeholder='O que você precisa comprar ?'
+          onChangeText={setDescription}
         />
         <Button title='Adicionar' />
       </View>
@@ -45,7 +50,12 @@ export function Home() {
         <View style={styles.header} >
           {
             FILTER_STATUS.map((status) => (
-              <Filter key={status} status={status} isActive={true} />
+              <Filter 
+                key={status} 
+                status={status} 
+                isActive={filter === status} 
+                onPress={() => setFilter(status)}
+              />  
             ))
           }
 

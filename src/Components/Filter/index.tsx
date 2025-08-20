@@ -1,5 +1,4 @@
 import { TouchableOpacity, TouchableOpacityProps, Text } from "react-native"
-import {CircleDashed, CircleCheck} from 'lucide-react-native'
 import { FilterStatus } from "../../types/filter.status"
 import { styles } from "./styles"
 import { StatusIcon } from "../StatusIcon"
