@@ -1,4 +1,4 @@
-import { View, Image, TouchableOpacity, Text, FlatList } from 'react-native';
+import { View, Image, TouchableOpacity, Text, FlatList, Alert } from 'react-native';
 import {styles} from './styles'
 import { Button } from '../../Components/Button';
 import { Input } from '../../Components/Input';
@@ -9,27 +9,23 @@ import { useState } from 'react';
 
 const FILTER_STATUS: FilterStatus[] = [FilterStatus.DONE, FilterStatus.PENDING]
 
-const ITEMS = [
-  {
-    id: "1",
-    status: FilterStatus.DONE,
-    description: "1 pacote de café"
-  },
-  {
-    id: "2",
-    status: FilterStatus.PENDING,
-    description: "3 pacotes de macarrão"
-  },
-  {
-    id: "3",
-    status: FilterStatus.PENDING,
-    description: "3 cebolas"
-  },
-]
 
 export function Home() {
   const [filter, setFilter] = useState(FilterStatus.PENDING)
   const [ description, setDescription] = useState('')
+  const [items, setItems] = useState<any>([])
+
+  function handleAdd() {
+    if (!description.trim()) {
+      return Alert.alert("Adicionar", "Informe a descrição para adicionar.")
+    }
+
+    const newItem = {
+      id: Math.random().toString().substring(2),
+      description,
+      status: FilterStatus.PENDING,
+    }
+  }
 
   return (
     <View style={styles.Container}>
@@ -43,7 +39,7 @@ export function Home() {
           placeholder='O que você precisa comprar ?'
           onChangeText={setDescription}
         />
-        <Button title='Adicionar' />
+        <Button title='Adicionar' onPress={handleAdd} />
       </View>
       <View style={styles.content}>
         
@@ -65,7 +61,7 @@ export function Home() {
         </View>
 
         <FlatList 
-          data={ITEMS}
+          data={items}
           keyExtractor={item => item.id}
           renderItem={({ item}) => (
             <Item 
